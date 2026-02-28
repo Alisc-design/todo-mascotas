@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO MASCOTAS - Catálogo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Atma:wght@500&family=Antonio:wght@700&family=Alice&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --rojo-coral: #FF5757;
+            --blanco: #FFFFFF;
+            --negro: #000000;
+            --gris-claro: #F5F5F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Alice', serif;
+            background-color: var(--blanco);
+            color: var(--negro);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--blanco) 0%, var(--gris-claro) 100%);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid var(--rojo-coral);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-paws {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            width: 60px;
+            height: 60px;
+        }
+
+        .paw-icon {
+            font-size: 2.5rem;
+            filter: grayscale(100%) brightness(0);
+            line-height: 0.8;
+            position: absolute;
+        }
+
+        .paw-icon:first-child {
+            top: 0;
+            left: 0;
+            transform: rotate(-15deg);
+        }
+
+        .paw-icon:last-child {
+            bottom: 0;
+            right: 0;
+            transform: rotate(10deg);
+        }
+
+        .brand-name {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .brand-name .todo {
+            font-family: 'Atma', sans-serif;
+            font-weight: 500;
+            font-size: 2.5rem;
+            color: var(--negro);
+        }
+
+        .brand-name .mascotas {
+            font-family: 'Antonio', sans-serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: var(--rojo-coral);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--rojo-coral) 0%, #ff8585 100%);
+            color: var(--blanco);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🐾';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: -50px;
+            left: -50px;
+            animation: float 6s ease-in-out infinite;
+            filter: grayscale(100%) brightness(0) invert(1);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .hero h2 {
+            font-family: 'Antonio', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-family: 'Atma', sans-serif;
+            font-size: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Info Bar */
+        .info-bar {
+            background-color: var(--negro);
+            color: var(--blanco);
+            padding: 1rem 2rem;
+            text-align: center;
+        }
+
+        .info-bar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-item i {
+            color: var(--rojo-coral);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin: 3rem 0 2rem 0;
+            position: relative;
+        }
+
+        .section-header h2 {
+            font-family: 'Antonio', sans-serif;
+            font-size: 2.5rem;
+            color: var(--negro);
+            display: inline-block;
+            padding: 0 2rem;
+            background-color: var(--blanco);
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--rojo-coral), transparent);
+            z-index: 0;
+        }
+
+        .section-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            background: var(--blanco);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 87, 87, 0.2);
+            border-color: var(--rojo-coral);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background-color: var(--gris-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            font-family: 'Atma', sans-serif;
+            color: var(--rojo-coral);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-family: 'Antonio', sans-serif;
+            font-size: 1.3rem;
+            color: var(--negro);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            font-family: 'Alice', serif;
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-family: 'Antonio', sans-serif;
+            font-size: 1.8rem;
+            color: var(--rojo-coral);
+            font-weight: 700;
+        }
+
+        .product-price::before {
+            content: '$';
+            font-size: 1.2rem;
+        }
+
+        .availability-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #4CAF50;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-family: 'Atma', sans-serif;
+            font-size: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--negro);
+            color: var(--blanco);
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Antonio', sans-serif;
+            color: var(--rojo-coral);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            font-family: 'Alice', serif;
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: var(--rojo-coral);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            transition: all 0.3s;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #666;
+        }
+
+        /* Admin Button */
+        .admin-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--negro);
+            color: var(--blanco);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 999;
+            border: 3px solid var(--rojo-coral);
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .admin-btn:hover {
+            background-color: var(--rojo-coral);
+            transform: scale(1.1);
+        }
+
+        /* Admin Modal */
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .admin-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--blanco);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            background-color: var(--rojo-coral);
+            color: var(--blanco);
+            padding: 1.5rem;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-family: 'Antonio', sans-serif;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--blanco);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .close-btn:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        /* Login Form */
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Antonio', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Alice', serif;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background-color: var(--rojo-coral);
+            color: var(--blanco);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-family: 'Antonio', sans-serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background-color: var(--negro);
+        }
+
+        .btn-secondary {
+            background-color: var(--negro);
+            margin-top: 0.5rem;
+        }
+
+        /* Admin Dashboard */
+        .admin-dashboard {
+            display: none;
+        }
+
+        .admin-dashboard.active {
+            display: block;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid var(--gris-claro);
+        }
+
+        .admin-tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            font-family: 'Antonio', sans-serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: #666;
+            position: relative;
+        }
+
+        .admin-tab.active {
+            color: var(--rojo-coral);
+        }
+
+        .admin-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--rojo-coral);
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .product-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .product-edit-card {
+            background-color: var(--gris-claro);
+            padding: 1.5rem;
+            border-radius: 15px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .product-edit-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            overflow: hidden;
+        }
+
+        .product-edit-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-edit-info h4 {
+            font-family: 'Antonio', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-edit-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .edit-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 1rem;
+            color: white;
+        }
+
+        .edit-btn {
+            background-color: #2196F3;
+        }
+
+        .edit-btn:hover {
+            background-color: #1976D2;
+        }
+
+        .delete-btn {
+            background-color: #f44336;
+        }
+
+        .delete-btn:hover {
+            background-color: #d32f2f;
+        }
+
+        /* Edit Form */
+        .edit-form {
+            background-color: var(--gris-claro);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 1rem;
+        }
+
+        .edit-form h3 {
+            font-family: 'Antonio', sans-serif;
+            margin-bottom: 1.5rem;
+            color: var(--rojo-coral);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 0.8rem;
+            background-color: var(--blanco);
+            border: 2px dashed var(--rojo-coral);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Alice', serif;
+        }
+
+        .file-input-label:hover {
+            background-color: rgba(255, 87, 87, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .brand-name .todo,
+            .brand-name .mascotas {
+                font-size: 2rem;
+            }
+
+            .paw-icon {
+                font-size: 2rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .info-bar-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .product-edit-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Decorative */
+        .paw-pattern {
+            position: fixed;
+            opacity: 0.05;
+            pointer-events: none;
+            font-size: 100px;
+            z-index: -1;
+        }
+
+        .paw-1 { top: 10%; left: 5%; transform: rotate(-20deg); }
+        .paw-2 { top: 40%; right: 5%; transform: rotate(15deg); }
+        .paw-3 { bottom: 20%; left: 10%; transform: rotate(-10deg); }
+    </style>
+</head>
+<body>
+    <!-- Decorative Paws -->
+    <div class="paw-pattern paw-1">🐾</div>
+    <div class="paw-pattern paw-2">🐾</div>
+    <div class="paw-pattern paw-3">🐾</div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo-paws">
+                    <div class="paw-icon">🐾</div>
+                    <div class="paw-icon">🐾</div>
+                </div>
+                <div class="brand-name">
+                    <span class="todo">TODO</span>
+                    <span class="mascotas">MASCOTAS</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>¡Todo para tus Mascotas!</h2>
+        <p>Alimentos, juguetes, accesorios y mucho más para consentir a tus mejores amigos</p>
+    </section>
+
+    <!-- Info Bar -->
+    <div class="info-bar">
+        <div class="info-bar-content">
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Calle Medio entre Dos de Mayo y Manzaneda</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <span>Lunes a Sábados: 9:30 am - 3:00 pm</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-phone"></i>
+                <span>55206699</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        
+        <!-- Perros Section -->
+        <section id="perros" class="category-section">
+            <div class="section-header">
+                <span class="section-icon">🐕</span>
+                <h2>Productos para Perros</h2>
+            </div>
+            <div class="product-grid" id="perros-grid">
+                <!-- Products loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Gatos Section -->
+        <section id="gatos" class="category-section">
+            <div class="section-header">
+                <span class="section-icon">🐈</span>
+                <h2>Productos para Gatos</h2>
+            </div>
+            <div class="product-grid" id="gatos-grid">
+                <!-- Products loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Aves Section -->
+        <section id="aves" class="category-section">
+            <div class="section-header">
+                <span class="section-icon">🦜</span>
+                <h2>Productos para Aves</h2>
+            </div>
+            <div class="product-grid" id="aves-grid">
+                <!-- Products loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Peces Section -->
+        <section id="peces" class="category-section">
+            <div class="section-header">
+                <span class="section-icon">🐠</span>
+                <h2>Productos para Peces</h2>
+            </div>
+            <div class="product-grid" id="peces-grid">
+                <!-- Products loaded dynamically -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>TODO MASCOTAS</h3>
+                <p>Tu tienda de confianza para el cuidado de tus mascotas.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Calle Medio entre Dos de Mayo y Manzaneda</p>
+                <p><i class="fas fa-phone"></i> 55206699</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Horario</h3>
+                <p><i class="fas fa-clock"></i> Lunes a Sábados: 9:30 am - 3:00 pm</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 TODO MASCOTAS. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Admin Button -->
+    <button class="admin-btn" onclick="openAdminModal()" title="Admin">
+        <i class="fas fa-cog"></i>
+    </button>
+
+    <!-- Admin Modal -->
+    <div id="adminModal" class="admin-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-shield-alt"></i> Panel de Administración</h2>
+                <button class="close-btn" onclick="closeAdminModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Login Form -->
+                <div id="loginForm" class="login-form">
+                    <h3 style="font-family: 'Antonio', sans-serif; margin-bottom: 1.5rem; text-align: center;">
+                        Iniciar Sesión
+                    </h3>
+                    <div class="form-group">
+                        <label>Usuario</label>
+                        <input type="text" id="username" placeholder="Ingrese usuario">
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="password" placeholder="Ingrese contraseña">
+                    </div>
+                    <button class="btn" onclick="login()">Ingresar</button>
+                </div>
+
+                <!-- Admin Dashboard -->
+                <div id="adminDashboard" class="admin-dashboard">
+                    <div class="admin-tabs">
+                        <button class="admin-tab active" onclick="switchTab('products')">Productos</button>
+                        <button class="admin-tab" onclick="switchTab('add')">Agregar Nuevo</button>
+                    </div>
+
+                    <!-- Products Section -->
+                    <div id="productsSection" class="admin-section active">
+                        <h3 style="font-family: 'Antonio', sans-serif; margin-bottom: 1rem;">Gestionar Productos</h3>
+                        <div class="product-list" id="adminProductList">
+                            <!-- Products loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Add Product Section -->
+                    <div id="addSection" class="admin-section">
+                        <div class="edit-form">
+                            <h3>Agregar Nuevo Producto</h3>
+                            <div class="form-group">
+                                <label>Categoría</label>
+                                <select id="newCategory">
+                                    <option value="perros">Perros</option>
+                                    <option value="gatos">Gatos</option>
+                                    <option value="aves">Aves</option>
+                                    <option value="peces">Peces</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Nombre del Producto</label>
+                                <input type="text" id="newName" placeholder="Nombre del producto">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Precio ($)</label>
+                                    <input type="number" id="newPrice" placeholder="0.00" step="0.01">
+                                </div>
+                                <div class="form-group">
+                                    <label>Tipo</label>
+                                    <input type="text" id="newType" placeholder="Ej: Alimento, Juguete">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Descripción</label>
+                                <input type="text" id="newDesc" placeholder="Breve descripción del producto">
+                            </div>
+                            <div class="form-group">
+                                <label>Imagen</label>
+                                <div class="file-input-wrapper">
+                                    <input type="file" id="newImage" accept="image/*" onchange="previewImage(this, 'newPreview')">
+                                    <label for="newImage" class="file-input-label">
+                                        <i class="fas fa-cloud-upload-alt"></i> Seleccionar imagen
+                                    </label>
+                                </div>
+                                <div id="newPreview" style="margin-top: 1rem; text-align: center;"></div>
+                            </div>
+                            <button class="btn" onclick="addProduct()">Agregar Producto</button>
+                        </div>
+                    </div>
+
+                    <!-- Edit Form (Hidden by default) -->
+                    <div id="editFormContainer" class="edit-form" style="display: none;">
+                        <h3>Editar Producto</h3>
+                        <input type="hidden" id="editId">
+                        <div class="form-group">
+                            <label>Nombre</label>
+                            <input type="text" id="editName">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Precio ($)</label>
+                                <input type="number" id="editPrice" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>Tipo</label>
+                                <input type="text" id="editType">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción</label>
+                            <input type="text" id="editDesc">
+                        </div>
+                        <div class="form-group">
+                            <label>Cambiar Imagen (opcional)</label>
+                            <div class="file-input-wrapper">
+                                <input type="file" id="editImage" accept="image/*" onchange="previewImage(this, 'editPreview')">
+                                <label for="editImage" class="file-input-label">
+                                    <i class="fas fa-cloud-upload-alt"></i> Seleccionar nueva imagen
+                                </label>
+                            </div>
+                            <div id="editPreview" style="margin-top: 1rem; text-align: center;"></div>
+                        </div>
+                        <button class="btn" onclick="saveEdit()">Guardar Cambios</button>
+                        <button class="btn btn-secondary" onclick="cancelEdit()">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product Database
+        let products = JSON.parse(localStorage.getItem('todoMascotasProducts')) || [
+            // Perros
+            {id: 'p1', category: 'perros', name: 'Pro-Dura Adulto 20kg', price: 45.00, type: 'Alimento Premium', desc: 'Alimento balanceado de alta calidad para perros adultos.', image: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=400&h=300&fit=crop'},
+            {id: 'p2', category: 'perros', name: 'Farmers Market Cachorro 15kg', price: 38.50, type: 'Alimento Cachorro', desc: 'Fórmula especial para el crecimiento saludable de cachorros.', image: 'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=300&fit=crop'},
+            {id: 'p3', category: 'perros', name: 'Pelota Resistente', price: 8.99, type: 'Juguetes', desc: 'Pelota de caucho natural resistente a mordidas.', image: 'emoji:🎾'},
+            {id: 'p4', category: 'perros', name: 'Hueso Sabor Pollo x5', price: 5.50, type: 'Snacks', desc: 'Deliciosos huesos masticables sabor pollo.', image: 'emoji:🦴'},
+            // Gatos
+            {id: 'g1', category: 'gatos', name: 'Special Kitty Seafood 7kg', price: 28.00, type: 'Alimento Premium', desc: 'Alimento completo con sabor a mariscos.', image: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400&h=300&fit=crop'},
+            {id: 'g2', category: 'gatos', name: 'Set Ratones Peluche x3', price: 6.50, type: 'Juguetes', desc: 'Suaves ratones de peluche con catnip incluido.', image: 'https://images.unsplash.com/photo-1545249390-6bdfa286032f?w=400&h=300&fit=crop'},
+            {id: 'g3', category: 'gatos', name: 'Lata Atún 156g', price: 2.25, type: 'Alimento Húmedo', desc: 'Delicioso atún en salsa cremosa.', image: 'emoji:🥫'},
+            {id: 'g4', category: 'gatos', name: 'Cama Cojín Suave', price: 18.00, type: 'Accesorios', desc: 'Cama circular ultra suave con bordes elevados.', image: 'emoji:🏠'},
+            // Aves
+            {id: 'a1', category: 'aves', name: 'All Season Blend 1.75lb', price: 12.50, type: 'Alimento Mixto', desc: 'Mezcla premium de semillas para todo el año.', image: 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=400&h=300&fit=crop'},
+            {id: 'a2', category: 'aves', name: 'Mijo Amarillo 500g', price: 4.00, type: 'Semillas', desc: 'Mijo de alta calidad, favorito de canarios.', image: 'emoji:🌾'},
+            {id: 'a3', category: 'aves', name: 'Espejo con Campana', price: 3.50, type: 'Juguetes', desc: 'Espejo con campana para entretenimiento.', image: 'emoji:🪞'},
+            {id: 'a4', category: 'aves', name: 'Barra Miel y Semillas', price: 2.75, type: 'Snacks', desc: 'Barra energética con miel y semillas.', image: 'emoji:🥜'},
+            // Peces
+            {id: 'pe1', category: 'peces', name: 'TetraColor Tropical 200g', price: 8.99, type: 'Alimento Escamas', desc: 'Escamas nutritivas que realzan colores.', image: 'https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=400&h=300&fit=crop'},
+            {id: 'pe2', category: 'peces', name: 'Plantas Artificiales x3', price: 15.00, type: 'Decoración', desc: 'Plantas artificiales realistas.', image: 'https://images.unsplash.com/photo-1520301255226-bf5f144451c1?w=400&h=300&fit=crop'},
+            {id: 'pe3', category: 'peces', name: 'Acondicionador Agua 500ml', price: 9.50, type: 'Tratamiento', desc: 'Elimina cloro y metales pesados.', image: 'emoji:🧪'},
+            {id: 'pe4', category: 'peces', name: 'Castillo Decorativo', price: 12.00, type: 'Decoración', desc: 'Castillo de resina no tóxica.', image: 'emoji:🏰'}
+        ];
+
+        // Save to localStorage
+        function saveProducts() {
+            localStorage.setItem('todoMascotasProducts', JSON.stringify(products));
+        }
+
+        // Render products in catalog
+        function renderCatalog() {
+            const categories = ['perros', 'gatos', 'aves', 'peces'];
+            
+            categories.forEach(cat => {
+                const grid = document.getElementById(cat + '-grid');
+                if (!grid) return;
+                
+                const catProducts = products.filter(p => p.category === cat);
+                grid.innerHTML = catProducts.map(p => createProductCard(p)).join('');
+            });
+        }
+
+        function createProductCard(product) {
+            let imageContent;
+            if (product.image.startsWith('emoji:')) {
+                imageContent = `<div style="font-size: 4rem;">${product.image.replace('emoji:', '')}</div>`;
+            } else {
+                imageContent = `<img src="${product.image}" alt="${product.name}" onerror="this.parentElement.innerHTML='<div style=\\'font-size: 4rem;\\'>📦</div>'">`;
+            }
+            
+            return `
+                <div class="product-card" data-id="${product.id}" data-category="${product.category}">
+                    <span class="availability-badge">Disponible</span>
+                    <div class="product-image">
+                        ${imageContent}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.type}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.desc}</p>
+                        <div class="product-price">${product.price.toFixed(2)}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Admin Modal Functions
+        function openAdminModal() {
+            document.getElementById('adminModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            logout();
+        }
+
+        // Login
+        function login() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            
+            if (user === 'admin' && pass === 'todo2026') {
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('adminDashboard').classList.add('active');
+                renderAdminList();
+            } else {
+                alert('Usuario o contraseña incorrectos');
+            }
+        }
+
+        function logout() {
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('adminDashboard').classList.remove('active');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        // Admin Tabs
+        function switchTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            
+            if (tab === 'products') {
+                document.getElementById('productsSection').classList.add('active');
+                document.getElementById('editFormContainer').style.display = 'none';
+            } else {
+                document.getElementById('addSection').classList.add('active');
+            }
+        }
+
+        // Render Admin Product List
+        function renderAdminList() {
+            const list = document.getElementById('adminProductList');
+            list.innerHTML = products.map(p => {
+                let imgPreview = p.image.startsWith('emoji:') ? 
+                    `<div style="font-size: 2rem;">${p.image.replace('emoji:', '')}</div>` :
+                    `<img src="${p.image}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'font-size: 2rem;\\'>📦</div>'">`;
+                
+                return `
+                    <div class="product-edit-card">
+                        <div class="product-edit-img">${imgPreview}</div>
+                        <div class="product-edit-info">
+                            <h4>${p.name}</h4>
+                            <p>${p.type} | $${p.price.toFixed(2)} | ${p.category}</p>
+                        </div>
+                        <div class="edit-actions">
+                            <button class="icon-btn edit-btn" onclick="editProduct('${p.id}')" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="icon-btn delete-btn" onclick="deleteProduct('${p.id}')" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Image Preview
+        function previewImage(input, previewId) {
+            const preview = document.getElementById(previewId);
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = `<img src="${e.target.result}" style="max-width: 200px; max-height: 200px; border-radius: 10px; border: 2px solid #FF5757;">`;
+                    preview.dataset.image = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Add Product
+        function addProduct() {
+            const category = document.getElementById('newCategory').value;
+            const name = document.getElementById('newName').value;
+            const price = parseFloat(document.getElementById('newPrice').value);
+            const type = document.getElementById('newType').value;
+            const desc = document.getElementById('newDesc').value;
+            const preview = document.getElementById('newPreview');
+            
+            if (!name || !price || !type || !desc) {
+                alert('Por favor complete todos los campos');
+                return;
+            }
+            
+      
